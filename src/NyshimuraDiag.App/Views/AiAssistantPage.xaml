@@ -47,6 +47,7 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <ui:TextBox x:Name="ApiKeyBox" Grid.Column="0" AcceptsReturn="True" MaxHeight="68" VerticalScrollBarVisibility="Auto"
                                 PlaceholderText="Cole sua chave de API OU o comando cURL completo do Google AI Studio / OpenAI / Groq..." Margin="0,0,6,0" />
@@ -54,7 +55,11 @@
                                ToolTip="Mostrar ou ocultar a chave de API (proteção contra prints)" Click="ToggleKeyVisibilityBtn_Click">
                         <TextBlock x:Name="ToggleKeyText" Text="👁 Mostrar" FontSize="12" />
                     </ui:Button>
-                    <ui:Button x:Name="ConnectBtn" Grid.Column="2" Appearance="Primary" Padding="16,8" Click="ConnectBtn_Click">
+                    <ui:Button x:Name="ForgetKeyBtn" Grid.Column="2" Appearance="Secondary" Padding="10,8" Margin="0,0,6,0"
+                               ToolTip="Apagar a chave salva neste PC (ideal após usar no computador de um cliente)" Click="ForgetKeyBtn_Click">
+                        <TextBlock Text="🗑️ Esquecer" FontSize="12" />
+                    </ui:Button>
+                    <ui:Button x:Name="ConnectBtn" Grid.Column="3" Appearance="Primary" Padding="16,8" Click="ConnectBtn_Click">
                         <TextBlock Text="⚡ Conectar Automaticamente" FontWeight="SemiBold" />
                     </ui:Button>
                 </Grid>

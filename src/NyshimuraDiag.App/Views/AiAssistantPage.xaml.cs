@@ -167,6 +167,23 @@ public partial class AiAssistantPage : UserControl
             ApiKeyBox.Text = _keyVisible ? _config.ApiKey : MaskKey(_config.ApiKey);
     }
 
+    private void ForgetKeyBtn_Click(object sender, RoutedEventArgs e)
+    {
+        var confirm = MessageBox.Show(
+            "Deseja apagar a chave de API salva neste computador?\n\nIsso remove o arquivo criptografado local (ideal ao terminar o atendimento em um PC de cliente).",
+            "Nyshimura Diag — Esquecer Chave de IA", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (confirm != MessageBoxResult.Yes) return;
+
+        _ai.ClearConfig();
+        _config = new AiProviderConfig();
+        _keyVisible = false;
+        ToggleKeyText.Text = "👁 Mostrar";
+        ApiKeyBox.Text = "";
+        StatusDot.Background = new SolidColorBrush(Color.FromRgb(148, 163, 184));
+        ConfigStatusText.Text = "Chave removida com segurança deste PC. Cole uma nova chave quando quiser conectar.";
+        UpdateUsageThermometer();
+    }
+
     private async void ConnectBtn_Click(object sender, RoutedEventArgs e)
     {
         var raw = ApiKeyBox.Text.Trim();

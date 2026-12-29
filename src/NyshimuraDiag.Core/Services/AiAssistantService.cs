@@ -1,4 +1,5 @@
 using System.Net.Http.Headers;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using NyshimuraDiag.Core.Models;
@@ -156,12 +157,29 @@ public sealed class AiAssistantService
         "veo", "imagen", "lyria", "aqa", "omni", "bisection", "deep-research"
     };
 
+    private const string DpapiPrefix = "DPAPI:";
+
     public AiProviderConfig LoadConfig()
     {
         try
         {
             if (File.Exists(ConfigPath))
-                return JsonSerializer.Deserialize<AiProviderConfig>(File.ReadAllText(ConfigPath)) ?? new();
+            {
+                var cfg = JsonSerializer.Deserialize<AiProviderConfig>(File.ReadAllText(ConfigPath)) ?? new();
+                if (!string.IsNullOrWhiteSpace(cfg.ApiKey))
+                {
+                    if (cfg.ApiKey.StartsWith(DpapiPrefix, StringComparison.Ordinal))
+                    {
+                        cfg.ApiKey = UnprotectString(cfg.ApiKey[DpapiPrefix.Length..]);
+                    }
+                    else
+                    {
+                        // Transparently migrate legacy plaintext key to DPAPI-encrypted storage
+                        SaveConfig(cfg);
+                    }
+                }
+                return cfg;
+            }
         }
         catch { }
         return new AiProviderConfig();
@@ -170,8 +188,85 @@ public sealed class AiAssistantService
     public void SaveConfig(AiProviderConfig config)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(ConfigPath)!);
-        File.WriteAllText(ConfigPath, JsonSerializer.Serialize(config, new JsonSerializerOptions { WriteIndented = true }));
+        var toStore = new AiProviderConfig
+        {
+            Provider = config.Provider,
+            Model = config.Model,
+            ApiKey = string.IsNullOrWhiteSpace(config.ApiKey) ? "" : DpapiPrefix + ProtectString(config.ApiKey)
+        };
+        File.WriteAllText(ConfigPath, JsonSerializer.Serialize(toStore, new JsonSerializerOptions { WriteIndented = true }));
     }
+
+    /// <summary>
+    /// Securely removes the saved API key and local AI config from this PC (ideal for workbench/client PCs).
+    /// </summary>
+    public void ClearConfig()
+    {
+        try { if (File.Exists(ConfigPath)) File.Delete(ConfigPath); } catch { }
+    }
+
+    private static string ProtectString(string plain)
+    {
+        var bytes = Encoding.UTF8.GetBytes(plain);
+        var inBlob = new DATA_BLOB();
+        var outBlob = new DATA_BLOB();
+        try
+        {
+            inBlob.pbData = Marshal.AllocHGlobal(bytes.Length);
+            inBlob.cbData = bytes.Length;
+            Marshal.Copy(bytes, 0, inBlob.pbData, bytes.Length);
+
+            if (!CryptProtectData(ref inBlob, "NyshimuraDiagApiKey", IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 0, out outBlob))
+                return plain;
+
+            var encrypted = new byte[outBlob.cbData];
+            Marshal.Copy(outBlob.pbData, encrypted, 0, outBlob.cbData);
+            return Convert.ToBase64String(encrypted);
+        }
+        finally
+        {
+            if (inBlob.pbData != IntPtr.Zero) Marshal.FreeHGlobal(inBlob.pbData);
+            if (outBlob.pbData != IntPtr.Zero) LocalFree(outBlob.pbData);
+        }
+    }
+
+    private static string UnprotectString(string base64Cipher)
+    {
+        var cipherBytes = Convert.FromBase64String(base64Cipher);
+        var inBlob = new DATA_BLOB();
+        var outBlob = new DATA_BLOB();
+        try
+        {
+            inBlob.pbData = Marshal.AllocHGlobal(cipherBytes.Length);
+            inBlob.cbData = cipherBytes.Length;
+            Marshal.Copy(cipherBytes, 0, inBlob.pbData, cipherBytes.Length);
+
+            if (!CryptUnprotectData(ref inBlob, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 0, out outBlob))
+                return "";
+
+            var plainBytes = new byte[outBlob.cbData];
+            Marshal.Copy(outBlob.pbData, plainBytes, 0, outBlob.cbData);
+            return Encoding.UTF8.GetString(plainBytes);
+        }
+        catch { return ""; }
+        finally
+        {
+            if (inBlob.pbData != IntPtr.Zero) Marshal.FreeHGlobal(inBlob.pbData);
+            if (outBlob.pbData != IntPtr.Zero) LocalFree(outBlob.pbData);
+        }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct DATA_BLOB { public int cbData; public IntPtr pbData; }
+
+    [DllImport("crypt32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern bool CryptProtectData(ref DATA_BLOB pDataIn, string? szDataDescr, IntPtr pOptionalEntropy, IntPtr pvReserved, IntPtr pPromptStruct, int dwFlags, out DATA_BLOB pDataOut);
+
+    [DllImport("crypt32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern bool CryptUnprotectData(ref DATA_BLOB pDataIn, IntPtr ppszDataDescr, IntPtr pOptionalEntropy, IntPtr pvReserved, IntPtr pPromptStruct, int dwFlags, out DATA_BLOB pDataOut);
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr LocalFree(IntPtr hMem);
 
     public (string Provider, string ApiKey, string Model, string EndpointUrl, bool WasCurl) ParseKeyOrCurl(string rawInput)
     {
