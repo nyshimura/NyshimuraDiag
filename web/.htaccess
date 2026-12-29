@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Protege a pasta /karaoke/ para que nunca seja interceptada
+RewriteRule ^karaoke(/.*)?$ - [L]
+
+# Endpoint curto estilo Massgrave: irm https://nyshimura.pe.hu/get | iex
+RewriteRule ^get/?$ install.ps1 [L]
+
+<Files "install.ps1">
+    ForceType text/plain;charset=UTF-8
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+</Files>

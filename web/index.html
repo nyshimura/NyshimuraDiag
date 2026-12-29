@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyshimura Diag — Suíte Técnica de Bancada Windows</title>
+  <meta name="description" content="Baixe e execute o Nyshimura Diag via PowerShell em 1 comando. Diagnóstico completo, sensores em tempo real, testes de estresse, drivers, loja WinGet e laudos Antes/Depois." />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #3b82f6;
+      --green: #22c55e;
+      --code-bg: #050914;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --accent-2: #2563eb;
+        --green: #16a34a;
+        --code-bg: #0f172a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.8rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+    .steps {
+      margin: 0 0 20px;
+      padding-left: 20px;
+    }
+    .steps li {
+      margin-bottom: 8px;
+    }
+    .steps kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+    }
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      border: 1px solid #1e3a5f;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 1.05rem;
+      overflow-x: auto;
+    }
+    .cmd-code {
+      white-space: nowrap;
+      user-select: all;
+    }
+    .cmd-code .kw { color: #38bdf8; font-weight: 700; }
+    .cmd-code .url { color: #a5f3fc; }
+    .cmd-code .pipe { color: #f59e0b; font-weight: 700; }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .meta-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .section-title {
+      font-size: 1.25rem;
+      margin: 32px 0 10px;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="/nyshimura-logo.png" alt="Nyshimura Diag Logo" />
+        <div>
+          <h1>Nyshimura Diag</h1>
+          <span>Suíte All-in-One de Diagnóstico &amp; Bancada Windows</span>
+        </div>
+      </div>
+      <span class="pill">● v2.2 · Windows 10 / 11 (x64)</span>
+    </header>
+
+    <section class="hero">
+      <h2>Método 1 — PowerShell (Recomendado · 1 Clique)</h2>
+      <p>Baixa e executa automaticamente a versão portátil oficial do <strong>Nyshimura Diag</strong> em qualquer PC ou notebook da bancada:</p>
+      <ol class="steps">
+        <li>Pressione <kbd>Win</kbd> + <kbd>X</kbd> e abra o <strong>Terminal / PowerShell</strong> (não precisa instalar nada).</li>
+        <li>Copie e cole o comando abaixo e pressione <kbd>Enter</kbd>:</li>
+      </ol>
+
+      <div class="cmd-box">
+        <div class="cmd-code" id="psCommand">
+          <span class="kw">irm</span> <span class="url">https://nyshimura.pe.hu/get</span> <span class="pipe">|</span> <span class="kw">iex</span>
+        </div>
+        <button class="btn btn-primary" id="copyBtn" onclick="copyCmd()">Copiar Comando</button>
+      </div>
+
+      <div class="actions-row">
+        <a class="btn btn-primary" href="/releases/NyshimuraDiag.exe" download>⬇ Baixar Arquivo Único (.EXE · Pendrive)</a>
+        <a class="btn btn-secondary" href="/releases/NyshimuraDiag_Portable.zip" download>📦 Baixar ZIP Portátil (77,3 MB)</a>
+        <a class="btn btn-secondary" href="/install.ps1" target="_blank">📄 Ver Script (install.ps1)</a>
+      </div>
+      <div class="actions-row" style="margin-top:8px">
+        <span class="meta-note">Windows 10/11 (x64) · ZIP SHA-256: <code style="font-size:0.75rem">866BDA452269FEDA...85634298E</code></span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Tudo o que o técnico precisa em uma única suíte</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🌡 Sensores &amp; Temperaturas</h3>
+        <p>Motor LibreHardwareMonitor com gráficos em tempo real e logos automáticos de CPU, GPU, SSD/NVMe, placa-mãe e bateria.</p>
+      </div>
+      <div class="card">
+        <h3>🔥 Testes de Estresse</h3>
+        <p>Burn-in de CPU multi-thread, teste de Memória RAM (bit-flip), GPU 3D e benchmark de disco com corte térmico de segurança.</p>
+      </div>
+      <div class="card">
+        <h3>🩺 Periféricos &amp; Guia de Tela Azul</h3>
+        <p>Dead Pixel, teste interativo de teclado, áudio L/R, bateria, Ping e catálogo inteligente de soluções para códigos de Tela Azul (BSOD).</p>
+      </div>
+      <div class="card">
+        <h3>🧩 Drivers &amp; Backup</h3>
+        <p>Visão amigável dos seus principais drivers com logos, busca oficial WHQL em 1 clique, Ponto de Restauração e backup completo.</p>
+      </div>
+      <div class="card">
+        <h3>🛒 Updates &amp; Loja WinGet</h3>
+        <p>Windows Update integrado, atualizador de apps e loja visual com instalador silencioso em massa + gerador de script .BAT.</p>
+      </div>
+      <div class="card">
+        <h3>💾 Backup, VSS &amp; Pendrive USB</h3>
+        <p>Backup inteligente de Perfil, AppData (Adobe, Antigravity, VS Code), Receita Federal (RFB + Certificados .pfx), Imagem VSS e Pendrive Bootável (com Rescuezilla, Ventoy e Rufus).</p>
+      </div>
+      <div class="card">
+        <h3>🛡 Laudo Antes × Depois &amp; IA</h3>
+        <p>Conferência anti-troca de peças com números de série, consultor automático de upgrades e Assistente IA (Gemini, OpenAI, Groq).</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>© 2026 <strong>Rafael Nishimura</strong> — nyshimura.pe.hu</span>
+      <span>☕ <a href="https://ko-fi.com/rafaelnishimura" target="_blank">Apoie no Ko-fi</a> · Script aberto: <a href="/install.ps1">/install.ps1</a></span>
+    </footer>
+  </div>
+
+  <script>
+    function copyCmd() {
+      const text = 'irm https://nyshimura.pe.hu/get | iex';
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✔ Copiado!';
+        btn.style.background = 'linear-gradient(135deg, #16a34a, #15803d)';
+        setTimeout(() => {
+          btn.textContent = 'Copiar Comando';
+          btn.style.background = '';
+        }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<Window x:Class="NyshimuraDiag.App.Views.GpuStressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nyshimura Diag — GPU 3D Stress Burn-In"
+        Width="900" Height="620"
+        Background="#090D16"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Viewport3D x:Name="GpuViewport">
+            <Viewport3D.Camera>
+                <PerspectiveCamera Position="0,0,7" LookDirection="0,0,-1" UpDirection="0,1,0" FieldOfView="55" />
+            </Viewport3D.Camera>
+            <ModelVisual3D>
+                <ModelVisual3D.Content>
+                    <Model3DGroup x:Name="SceneLights">
+                        <DirectionalLight Color="#38BDF8" Direction="-1,-1,-2" />
+                        <DirectionalLight Color="#F97316" Direction="1,1,-1" />
+                        <AmbientLight Color="#223355" />
+                    </Model3DGroup>
+                </ModelVisual3D.Content>
+            </ModelVisual3D>
+            <ModelVisual3D x:Name="MeshContainer" />
+        </Viewport3D>
+
+        <!-- HUD Overlay -->
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16" Padding="14,10"
+                CornerRadius="10" Background="#CC0F172A" BorderBrush="#38BDF8" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="GPU 3D BURN-IN (Direct3D / WPF Hardware Accelerated)" Foreground="#38BDF8" FontWeight="Bold" FontSize="12" />
+                <TextBlock x:Name="HudStatsText" Text="FPS: -- | GPU Temp: --°C | Hotspot: --°C" Foreground="White" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0" />
+                <TextBlock Text="Feche esta janela ou pressione ESC para encerrar o teste de GPU" Foreground="#94A3B8" FontSize="11" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

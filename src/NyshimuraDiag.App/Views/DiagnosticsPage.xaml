@@ -1,0 +1,207 @@
+<UserControl x:Class="NyshimuraDiag.App.Views.DiagnosticsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="Testes de Periféricos &amp; Soluções de Tela Azul (BSOD)" FontSize="22" FontWeight="Bold" />
+            <TextBlock Text="Escolha o que deseja testar ou consulte a causa e solução de erros e Telas Azuis" Opacity="0.7" />
+        </StackPanel>
+
+        <TabControl Grid.Row="1">
+            <!-- TAB 1: Clean Visual Cards for Testing Peripherals -->
+            <TabItem Header="🖥 Testar Periféricos do PC">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel>
+                        <UniformGrid Columns="3" Margin="0,0,0,12">
+                            <Border CornerRadius="12" Padding="16" Margin="0,0,10,10"
+                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="🖥 Tela &amp; Dead Pixel" FontSize="15" FontWeight="Bold" />
+                                    <TextBlock Text="Alterna cores puras em tela cheia para encontrar pontos queimados ou manchas." FontSize="12" Opacity="0.75" TextWrapping="Wrap" Margin="0,4,0,12" />
+                                    <ui:Button Appearance="Primary" HorizontalAlignment="Stretch" Click="DeadPixelBtn_Click">
+                                        <TextBlock Text="Iniciar Teste de Tela" />
+                                    </ui:Button>
+                                </StackPanel>
+                            </Border>
+
+                            <Border CornerRadius="12" Padding="16" Margin="0,0,10,10"
+                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="⌨ Teclado Interativo" FontSize="15" FontWeight="Bold" />
+                                    <TextBlock Text="Aperte as teclas e veja no mapa visual se alguma está falhando ou presa." FontSize="12" Opacity="0.75" TextWrapping="Wrap" Margin="0,4,0,12" />
+                                    <ui:Button Appearance="Primary" HorizontalAlignment="Stretch" Click="KeyboardBtn_Click">
+                                        <TextBlock Text="Abrir Teste de Teclado" />
+                                    </ui:Button>
+                                </StackPanel>
+                            </Border>
+
+                            <Border CornerRadius="12" Padding="16" Margin="0,0,0,10"
+                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="🔊 Som Estéreo (L / R)" FontSize="15" FontWeight="Bold" />
+                                    <TextBlock Text="Testa o alto-falante ou fone esquerdo e direito separadamente." FontSize="12" Opacity="0.75" TextWrapping="Wrap" Margin="0,4,0,12" />
+                                    <UniformGrid Columns="2">
+                                        <ui:Button Appearance="Secondary" Margin="0,0,4,0" HorizontalAlignment="Stretch" Click="AudioLeftBtn_Click">
+                                            <TextBlock Text="Esquerdo (L)" />
+                                        </ui:Button>
+                                        <ui:Button Appearance="Secondary" Margin="4,0,0,0" HorizontalAlignment="Stretch" Click="AudioRightBtn_Click">
+                                            <TextBlock Text="Direito (R)" />
+                                        </ui:Button>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border CornerRadius="12" Padding="16" Margin="0,0,10,0"
+                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="🔋 Bateria do Notebook" FontSize="15" FontWeight="Bold" />
+                                    <TextBlock Text="Gera o relatório oficial detalhado do Windows com histórico de carga e desgaste." FontSize="12" Opacity="0.75" TextWrapping="Wrap" Margin="0,4,0,12" />
+                                    <ui:Button Appearance="Secondary" HorizontalAlignment="Stretch" Click="BatteryReportBtn_Click">
+                                        <TextBlock Text="Ver Relatório de Bateria" />
+                                    </ui:Button>
+                                </StackPanel>
+                            </Border>
+
+                            <Border CornerRadius="12" Padding="16" Margin="0,0,10,0"
+                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="🌐 Internet (Ping &amp; Perda)" FontSize="15" FontWeight="Bold" />
+                                    <TextBlock Text="Verifica estabilidade da conexão, latência (ms), jitter e perda de pacotes." FontSize="12" Opacity="0.75" TextWrapping="Wrap" Margin="0,4,0,12" />
+                                    <ui:Button Appearance="Secondary" HorizontalAlignment="Stretch" Click="PingTestBtn_Click">
+                                        <TextBlock Text="Testar Conexão Agora" />
+                                    </ui:Button>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border CornerRadius="10" Padding="14"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="Resultado do último teste:" FontSize="11.5" FontWeight="Bold" Opacity="0.6" />
+                                <TextBlock x:Name="QuickTestOutput" Text="Clique em qualquer cartão acima para testar." FontSize="13.5" Margin="0,4,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: Detected BSODs & Auto-Solutions (Clean Modern Layout) -->
+            <TabItem Header="💙 Telas Azuis &amp; Erros do Meu PC">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel Margin="0,0,6,12">
+                        <!-- Clean Hero Status Card -->
+                        <Border CornerRadius="14" Padding="18" Margin="0,0,0,14"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="BsodStatusCircle" Width="52" Height="52" CornerRadius="26" Background="#16A34A" Margin="0,0,16,0">
+                                    <TextBlock x:Name="BsodStatusIcon" Text="✔" Foreground="White" FontSize="22" FontWeight="Bold"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="BsodSummaryText" Text="Analisando histórico de Telas Azuis..." FontWeight="Bold" FontSize="16" />
+                                    <TextBlock x:Name="BsodListText" FontSize="12.5" Opacity="0.75" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <ui:Button x:Name="ScanEventsBtn" Grid.Column="2" Appearance="Primary" Padding="14,9" VerticalAlignment="Center" Click="ScanEventsBtn_Click">
+                                    <TextBlock Text="🔄 Reanalisar" FontWeight="SemiBold" />
+                                </ui:Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- Automatically matched solutions -->
+                        <ItemsControl x:Name="MatchedSolutionsList" Margin="0,0,0,14">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="12" Padding="16" Margin="0,0,0,10"
+                                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                            BorderBrush="#F59E0B" BorderThickness="1.5">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                <Border CornerRadius="6" Padding="8,3" Background="#F59E0B" Margin="0,0,10,0">
+                                                    <TextBlock Text="{Binding HexCode}" Foreground="#0F172A" FontFamily="Consolas" FontSize="11" FontWeight="Bold" />
+                                                </Border>
+                                                <TextBlock Text="{Binding Code}" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding PlainCause, StringFormat=📌 O que causou: {0}}" FontSize="13" Opacity="0.88" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                            <Border CornerRadius="8" Padding="10,8" Margin="0,8,0,0"
+                                                    Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                                <TextBlock Text="{Binding HowToFix, StringFormat=🛠 Como resolver: {0}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#38BDF8" TextWrapping="Wrap" />
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Clean Collapsible Technical Log -->
+                        <Border CornerRadius="12" Padding="12"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Expander Header="📋 Ver registro técnico detalhado do Windows (opcional)" IsExpanded="False">
+                                <DataGrid x:Name="EventLogGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="260"
+                                          HeadersVisibility="Column" CanUserAddRows="False" RowHeight="28" Margin="0,10,0,0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Data/Hora" Binding="{Binding TimeCreated, StringFormat={}{0:dd/MM HH:mm}}" Width="110" />
+                                        <DataGridTextColumn Header="Nível" Binding="{Binding Level}" Width="75" />
+                                        <DataGridTextColumn Header="Origem" Binding="{Binding Source}" Width="165" />
+                                        <DataGridTextColumn Header="ID" Binding="{Binding EventId}" Width="60" />
+                                        <DataGridTextColumn Header="Descrição" Binding="{Binding Message}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Expander>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 3: Searchable BSOD Encyclopedia -->
+            <TabItem Header="📚 Guia de Códigos de Tela Azul (BSOD)">
+                <DockPanel Margin="0,12,0,0">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <TextBlock Text="Digite o código da Tela Azul (ex.: MEMORY_MANAGEMENT, VIDEO_TDR, 0x00000124, Kernel-Power) ou o nome da peça:" FontSize="12.5" Opacity="0.8" Margin="0,0,0,6" />
+                        <ui:TextBox x:Name="BsodSearchBox" PlaceholderText="Pesquisar código de Tela Azul ou sintoma..." TextChanged="BsodSearchBox_TextChanged" />
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="BsodCatalogList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="10" Padding="14" Margin="0,0,0,8"
+                                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border CornerRadius="6" Padding="7,2" Background="#DC2626" Margin="0,0,8,0">
+                                                    <TextBlock Text="{Binding HexCode}" Foreground="White" FontFamily="Consolas" FontSize="11" FontWeight="Bold" />
+                                                </Border>
+                                                <TextBlock Text="{Binding Code}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding PlainCause, StringFormat=📌 Causa provável: {0}}" FontSize="12.5" Opacity="0.85" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                            <TextBlock Text="{Binding HowToFix, StringFormat=🛠 Como resolver: {0}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#38BDF8" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

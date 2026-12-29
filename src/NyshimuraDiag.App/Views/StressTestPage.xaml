@@ -1,0 +1,133 @@
+<UserControl x:Class="NyshimuraDiag.App.Views.StressTestPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,8,16">
+            <TextBlock Text="Central de Testes de Estresse &amp; Estabilidade" FontSize="22" FontWeight="Bold" />
+            <TextBlock Text="Burn-in de bancada para CPU, Memória RAM, GPU 3D e Benchmark de Disco com proteção térmica automática" Opacity="0.7" Margin="0,2,0,14" />
+
+            <!-- Safety & Status Banner -->
+            <Border CornerRadius="12" Padding="14" Margin="0,0,0,14"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Corte Térmico (°C):" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="12.5" />
+                        <ui:NumberBox x:Name="ThermalCutoffBox" Value="95" Minimum="70" Maximum="105" Width="110" Margin="0,0,12,0" />
+                        <ui:Button x:Name="StopAllBtn" Appearance="Danger" IsEnabled="False" Click="StopAllBtn_Click">
+                            <TextBlock Text="Parar Teste" />
+                        </ui:Button>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="StatusTitleText" Text="Pronto para iniciar testes de estresse" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock x:Name="StatusDetailText" Text="Selecione um módulo abaixo. Os resultados são salvos automaticamente para o Laudo Técnico." FontSize="12" Opacity="0.75" Margin="0,2,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- 4 Stress Test Cards -->
+            <UniformGrid Columns="2" Margin="0,0,0,14">
+                <!-- CPU Stress -->
+                <Border CornerRadius="12" Padding="16" Margin="0,0,7,10"
+                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="1. Estresse de Processador (CPU)" FontWeight="Bold" FontSize="15" />
+                        <TextBlock Text="Carga FPU + Inteiros multi-thread com monitoramento térmico." FontSize="12" Opacity="0.7" Margin="0,2,0,10" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Threads:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="CpuThreadsCombo" Width="85" Margin="0,0,12,0" />
+                            <TextBlock Text="Duração (min):" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="CpuDurationCombo" Width="80" SelectedIndex="0">
+                                <ComboBoxItem Content="1" />
+                                <ComboBoxItem Content="5" />
+                                <ComboBoxItem Content="15" />
+                                <ComboBoxItem Content="30" />
+                            </ComboBox>
+                        </StackPanel>
+                        <ui:Button x:Name="RunCpuBtn" Appearance="Primary" HorizontalAlignment="Stretch" Click="RunCpuBtn_Click">
+                            <TextBlock Text="Iniciar Estresse de CPU" />
+                        </ui:Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- RAM Stress -->
+                <Border CornerRadius="12" Padding="16" Margin="7,0,0,10"
+                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="2. Teste de Memória RAM (Bit-Flip)" FontWeight="Bold" FontSize="15" />
+                        <TextBlock Text="Testa integridade com padrões 0xAA / 0x55 / 0xFF / 0x00." FontSize="12" Opacity="0.7" Margin="0,2,0,10" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Alocação:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="RamPercentCombo" Width="85" SelectedIndex="1" Margin="0,0,12,0">
+                                <ComboBoxItem Content="25%" />
+                                <ComboBoxItem Content="50%" />
+                                <ComboBoxItem Content="75%" />
+                            </ComboBox>
+                            <TextBlock Text="Ciclos:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="RamPassesCombo" Width="75" SelectedIndex="1">
+                                <ComboBoxItem Content="1" />
+                                <ComboBoxItem Content="2" />
+                                <ComboBoxItem Content="4" />
+                            </ComboBox>
+                        </StackPanel>
+                        <ui:Button x:Name="RunRamBtn" Appearance="Primary" HorizontalAlignment="Stretch" Click="RunRamBtn_Click">
+                            <TextBlock Text="Iniciar Teste de RAM" />
+                        </ui:Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- GPU Stress -->
+                <Border CornerRadius="12" Padding="16" Margin="0,0,7,0"
+                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="3. Estresse 3D de Placa de Vídeo (GPU)" FontWeight="Bold" FontSize="15" />
+                        <TextBlock Text="Renderização 3D acelerada por hardware com HUD de FPS e temperatura." FontSize="12" Opacity="0.7" Margin="0,2,0,14" />
+                        <ui:Button x:Name="RunGpuBtn" Appearance="Primary" HorizontalAlignment="Stretch" Click="RunGpuBtn_Click">
+                            <TextBlock Text="Abrir Janela de GPU Burn-In" />
+                        </ui:Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Disk Benchmark -->
+                <Border CornerRadius="12" Padding="16" Margin="7,0,0,0"
+                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="4. Benchmark &amp; Estresse de Disco" FontWeight="Bold" FontSize="15" />
+                        <TextBlock Text="Mede Leitura/Escrita sequencial (MB/s) e 4K Aleatório (IOPS)." FontSize="12" Opacity="0.7" Margin="0,2,0,10" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Unidade:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="DiskDriveCombo" Width="90" Margin="0,0,12,0" />
+                            <TextBlock Text="Tamanho:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="DiskSizeCombo" Width="95" SelectedIndex="0">
+                                <ComboBoxItem Content="256 MB" />
+                                <ComboBoxItem Content="512 MB" />
+                                <ComboBoxItem Content="1024 MB" />
+                            </ComboBox>
+                        </StackPanel>
+                        <ui:Button x:Name="RunDiskBtn" Appearance="Primary" HorizontalAlignment="Stretch" Click="RunDiskBtn_Click">
+                            <TextBlock Text="Executar Benchmark de Disco" />
+                        </ui:Button>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Results History Table -->
+            <TextBlock Text="Histórico de Testes Executados (Incluído no Laudo Técnico)" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,8" />
+            <DataGrid x:Name="ResultsGrid" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="180"
+                      HeadersVisibility="Column" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Teste" Binding="{Binding TestType}" Width="200" />
+                    <DataGridTextColumn Header="Resultado" Binding="{Binding PassedLabel}" Width="90" />
+                    <DataGridTextColumn Header="Pico CPU (°C)" Binding="{Binding PeakCpuTempC, StringFormat={}{0:F1}}" Width="105" />
+                    <DataGridTextColumn Header="Erros" Binding="{Binding ErrorsDetected}" Width="70" />
+                    <DataGridTextColumn Header="Resumo" Binding="{Binding Summary}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

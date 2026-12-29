@@ -1,0 +1,43 @@
+<ui:FluentWindow x:Class="NyshimuraDiag.App.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Sobre — Nyshimura Diag"
+        Width="440" Height="420"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="Mica">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <ui:TitleBar Grid.Row="0" Title="Sobre o Nyshimura Diag" ShowMaximize="False" ShowMinimize="False" />
+
+        <StackPanel Grid.Row="1" Margin="28,14,28,24" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image Source="pack://application:,,,/Assets/nyshimura-logo.png"
+                   Width="84" Height="84" RenderOptions.BitmapScalingMode="HighQuality"
+                   HorizontalAlignment="Center" Margin="0,0,0,12" />
+
+            <TextBlock Text="Nyshimura Diag" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Text="Versão 2.3.0 • Windows 10 / 11 (x64)" FontSize="12.5" Opacity="0.7" HorizontalAlignment="Center" Margin="0,2,0,10" />
+            <TextBlock Text="Suíte All-in-One de Diagnóstico, Sensores, Testes de Estresse, Drivers, Loja WinGet, Laudos Antes/Depois e Assistente IA."
+                       FontSize="12.5" Opacity="0.85" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,16" />
+
+            <ui:Button Appearance="Primary" HorizontalAlignment="Stretch" Padding="14,10" Margin="0,0,0,8" Click="OpenKofiBtn_Click">
+                <TextBlock Text="☕ Apoiar o Projeto no Ko-fi (ko-fi.com/rafaelnishimura)" FontWeight="SemiBold" />
+            </ui:Button>
+
+            <ui:Button Appearance="Secondary" HorizontalAlignment="Stretch" Padding="12,8" Margin="0,0,0,8" Click="OpenSiteBtn_Click">
+                <TextBlock Text="🌐 Site Oficial — nyshimura.pe.hu" />
+            </ui:Button>
+
+            <ui:Button Appearance="Secondary" HorizontalAlignment="Stretch" Padding="12,8" Margin="0,0,0,10" Click="OpenGithubBtn_Click">
+                <TextBlock Text="💻 Código-Fonte &amp; Contribuir — github.com/nyshimura/NyshimuraDiag" />
+            </ui:Button>
+
+            <TextBlock Text="Desenvolvido por Rafael Nishimura" FontSize="11.5" Opacity="0.6" HorizontalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>

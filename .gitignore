@@ -1,0 +1,9 @@
+bin/
+obj/
+publish/
+NyshimuraDiag_Portable/
+web/releases/*.zip
+.vs/
+*.user
+*.suo
+*.pdb

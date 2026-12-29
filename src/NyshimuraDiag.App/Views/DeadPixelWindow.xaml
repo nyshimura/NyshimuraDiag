@@ -1,0 +1,13 @@
+<Window x:Class="NyshimuraDiag.App.Views.DeadPixelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" WindowState="Maximized" Topmost="True"
+        Background="Red" Cursor="Hand">
+    <Grid x:Name="RootGrid" Background="Red">
+        <Border x:Name="HintBanner" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0"
+                Padding="18,10" CornerRadius="10" Background="#CC0F172A">
+            <TextBlock x:Name="HintText" Foreground="White" FontSize="14" FontWeight="SemiBold"
+                       Text="TESTE DE DEAD PIXEL (Vermelho) — Clique ou pressione ESPAÇO para trocar a cor | H oculta este aviso | ESC sai" />
+        </Border>
+    </Grid>
+</Window>

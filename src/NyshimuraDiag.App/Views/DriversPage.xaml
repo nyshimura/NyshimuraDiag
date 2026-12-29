@@ -1,0 +1,139 @@
+<UserControl x:Class="NyshimuraDiag.App.Views.DriversPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:NyshimuraDiag.App.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Friendly Hero Status Banner -->
+        <Border Grid.Row="0" CornerRadius="14" Padding="18" Margin="0,0,0,12"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="DriverStatusCircle" Width="56" Height="56" CornerRadius="28" Background="#16A34A" Margin="0,0,16,0">
+                    <TextBlock x:Name="DriverStatusIcon" Text="✔" Foreground="White" FontSize="24" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="DriverHeroTitle" Text="Verificando os drivers do seu computador..." FontSize="18" FontWeight="Bold" />
+                    <TextBlock x:Name="DriverSummaryText" Text="Drivers são os programas que fazem vídeo, som, Wi-Fi e teclado funcionarem bem." Opacity="0.75" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <ProgressBar x:Name="SearchProgressBar" IsIndeterminate="True" Height="4" Margin="0,8,16,0" Visibility="Collapsed" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:Button x:Name="SearchDriversBtn" Appearance="Primary" Padding="14,10" Margin="0,0,8,0" Click="SearchDriversBtn_Click">
+                        <TextBlock Text="🔍 Buscar Drivers Mais Atuais" FontWeight="SemiBold" />
+                    </ui:Button>
+                    <ui:Button x:Name="BackupDriversBtn" Appearance="Secondary" Padding="12,10" Margin="0,0,8,0" Click="BackupDriversBtn_Click"
+                               ToolTip="Salva uma cópia de segurança de todos os drivers atuais na Área de Trabalho">
+                        <TextBlock Text="💾 Backup" />
+                    </ui:Button>
+                    <ui:Button x:Name="RestorePointBtn" Appearance="Secondary" Padding="12,10" Click="RestorePointBtn_Click"
+                               ToolTip="Cria um ponto de restauração do Windows antes de alterar drivers">
+                        <TextBlock Text="🛡 Restaurar" />
+                    </ui:Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Friendly Log / Pending Updates Box -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <Border CornerRadius="10" Padding="12,8" Margin="0,0,0,8"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <TextBox x:Name="DriverLogText" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0"
+                         Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                         Text="Dica: Clique em 'Buscar Drivers Mais Atuais' para procurar atualizações oficiais da Microsoft para sua placa de vídeo, rede e som." FontSize="12.5" TextWrapping="Wrap" />
+            </Border>
+
+            <Border x:Name="PendingDriversPanel" Visibility="Collapsed" CornerRadius="12" Padding="14"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="#2563EB" BorderThickness="1.5">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="✨ Atualizações Oficiais de Drivers Encontradas!" FontWeight="Bold" FontSize="14.5" VerticalAlignment="Center" />
+                        <ui:Button x:Name="InstallDriversBtn" DockPanel.Dock="Right" Appearance="Primary" Click="InstallDriversBtn_Click">
+                            <TextBlock Text="⬇ Instalar Drivers Selecionados" />
+                        </ui:Button>
+                    </DockPanel>
+                    <DataGrid x:Name="PendingDriversGrid" AutoGenerateColumns="False" MaxHeight="160" HeadersVisibility="Column" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="Instalar" Binding="{Binding IsSelected}" Width="65" />
+                            <DataGridTextColumn Header="Driver Disponível" Binding="{Binding Title}" Width="*" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Fabricante" Binding="{Binding DriverManufacturer}" Width="150" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Tamanho (MB)" Binding="{Binding SizeMb}" Width="105" IsReadOnly="True" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Tabbed View: Friendly Key Components Cards vs Full Technical List -->
+        <TabControl Grid.Row="2">
+            <TabItem Header="✨ Principais Drivers do Meu PC (Visão Simples)">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                    <ItemsControl x:Name="KeyDriversCards">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="310" Margin="0,0,10,10" Padding="14" CornerRadius="12"
+                                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <controls:HardwareBadgeControl Brand="{Binding Brand}" Width="46" Height="46" Margin="0,0,12,0" />
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding DeviceName}" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding DeviceName}" />
+                                            <TextBlock FontSize="11.5" Opacity="0.7" Margin="0,2,0,0">
+                                                <Run Text="{Binding Manufacturer}" />
+                                                <Run Text=" • v" />
+                                                <Run Text="{Binding DriverVersion}" />
+                                            </TextBlock>
+                                            <TextBlock FontSize="11" Margin="0,3,0,0" FontWeight="SemiBold" Foreground="#22C55E" Text="{Binding StatusLabel, StringFormat=Status: {0}}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="📋 Lista Técnica Completa (Todos os Dispositivos)">
+                <DockPanel Margin="0,10,0,0">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <ui:TextBox x:Name="FilterBox" Width="320" PlaceholderText="Buscar por nome, fabricante ou categoria..." TextChanged="FilterBox_TextChanged" Margin="0,0,10,0" />
+                        <CheckBox x:Name="OnlyErrorsCheck" Content="Mostrar somente dispositivos com erro" VerticalAlignment="Center" Checked="FilterChanged" Unchecked="FilterChanged" />
+                    </StackPanel>
+                    <DataGrid x:Name="DriversGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="Column" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Status" Binding="{Binding StatusLabel}" Width="90" />
+                            <DataGridTextColumn Header="Dispositivo" Binding="{Binding DeviceName}" Width="*" />
+                            <DataGridTextColumn Header="Categoria" Binding="{Binding DeviceClass}" Width="115" />
+                            <DataGridTextColumn Header="Fabricante" Binding="{Binding Manufacturer}" Width="155" />
+                            <DataGridTextColumn Header="Versão" Binding="{Binding DriverVersion}" Width="125" />
+                            <DataGridTextColumn Header="Data" Binding="{Binding DriverDate}" Width="95" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>
