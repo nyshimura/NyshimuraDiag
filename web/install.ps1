@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 Clear-Host
 Write-Host ""
 Write-Host "  ============================================================" -ForegroundColor Cyan
-Write-Host "    NYSHIMURA DIAG v2.1 - Suite Tecnica de Bancada Windows" -ForegroundColor White
+Write-Host "    NYSHIMURA DIAG v2.3 - Suite Tecnica de Bancada Windows" -ForegroundColor White
 Write-Host "    https://nyshimura.pe.hu" -ForegroundColor DarkCyan
 Write-Host "  ============================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -52,8 +52,8 @@ try {
     Get-Process -Name "NyshimuraDiag" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 400
 
-    # Remove arquivos antigos preservando a pasta Laudos e ai_config.json
-    Get-ChildItem -Path $installDir -Force | Where-Object { $_.Name -notin @("Laudos", "ai_config.json") } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+    # Remove arquivos antigos preservando Laudos, configuracoes da IA e ferramentas instaladas
+    Get-ChildItem -Path $installDir -Force | Where-Object { $_.Name -notin @("Laudos", "ai_config.json", "ai_usage.json", "ai_prompt_history.json", "Tools") } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
     Expand-Archive -Path $zipPath -DestinationPath $installDir -Force
     Remove-Item $zipPath -Force -ErrorAction SilentlyContinue
